@@ -3,28 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juguetes y juegos familiares para toda edad</title>
+<title>Killari | Juguetes y juegos familiares para toda edad</title>
+<meta name="description" content="Killari: juguetes y juegos familiares para toda edad. Envíos a todo el Perú y delivery gratuito en Huancayo.">
+<meta property="og:title" content="Killari | Juguetes y juegos familiares">
+<meta property="og:description" content="Juguetes y juegos familiares para toda edad. Envíos a todo el Perú.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#fff8f0; --card:#ffffff; --ink:#2b2b2b; --muted:#777; --accent:#ff6b35; --ok:#2e9e5b; --warn:#e69b00; --bad:#d64545; }
+  :root { --bg:#fff8f0; --card:#ffffff; --ink:#2b2b2b; --muted:#777; --accent:#ff6b35; --ok:#2e9e5b; --warn:#e69b00; --bad:#d64545; --cafe:#5a2d1f; --cafe2:#8a3f1d; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:24px 16px 8px; text-align:center; }
-  header h1 { margin:0; font-size:3rem; color:var(--accent); }
-  header p { margin:6px 0 0; color:var(--muted); }
-.marca { font-family: Georgia, "Times New Roman", serif; font-size:.72rem; font-weight:400; letter-spacing:.35em; text-indent:.35em; text-transform:uppercase; color:#2b2b2b; }
-.marca::after { content:""; display:block; width:36px; height:2px; background:var(--accent); margin:14px auto 0; }
-.lema { margin:10px 0 0; font-size:2.5rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }	
-.wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
 
-  /* Promociones generales */
-  #promos { margin:12px auto 0; }
-  #promos .aviso { background:#fff3c4; border:1px solid #f2d36b; color:#6b4e00; padding:10px 14px; border-radius:10px; font-weight:600; margin-bottom:8px; text-align:center; }
+  /* ===== Cabecera Killari ===== */
+  header { position:relative; max-width:1000px; margin:0 auto; padding:30px 120px 6px; text-align:center; }
+  .marca { font-family:"Fredoka", system-ui, sans-serif; font-weight:500; font-size:1.1rem; letter-spacing:.45em; text-indent:.45em; text-transform:uppercase; color:var(--cafe); }
+  .marca::after { content:""; display:block; width:90px; height:2px; background:var(--cafe); margin:8px auto 0; }
+  .titulo { margin:16px 0 0; font-family:"Fredoka", system-ui, sans-serif; font-weight:700; font-size:clamp(1.25rem, 3.2vw, 2.1rem); line-height:1.15; text-transform:uppercase; color:var(--cafe2); }
+  #updated { margin:6px 0 0; color:var(--muted); }
+  #updated:empty { display:none; }
+  .deco { position:absolute; top:38px; font-size:4.2rem; line-height:1; }
+  img.deco { width:90px; height:auto; }
+  .deco.izq { left:14px; transform:rotate(-6deg); }
+  .deco.der { right:14px; transform:rotate(6deg); }
+  .estrella { position:absolute; line-height:1; }
 
-  .toolbar { margin:16px auto; }
+  /* Nubes rosadas en las esquinas inferiores */
+  body::before, body::after { content:""; position:fixed; bottom:-80px; width:260px; height:170px; background:#ffd0e0; border-radius:50% 50% 0 0; opacity:.7; z-index:-1; }
+  body::before { left:-70px; }
+  body::after { right:-70px; }
+
+  /* ===== Promociones en cintas de colores ===== */
+  #promos { max-width:760px; margin:14px auto 0; }
+  #promos .aviso { position:relative; border:1px solid transparent; border-radius:14px; padding:12px 38px; font-weight:700; font-size:1rem; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.05); margin-bottom:10px; }
+  #promos .aviso::before, #promos .aviso::after { position:absolute; top:50%; transform:translateY(-50%); font-size:.9rem; opacity:.55; }
+  #promos .aviso::before { left:16px; }
+  #promos .aviso::after { right:16px; }
+  #promos .aviso:nth-child(5n+1) { background:#dcefd6; color:#2f6b2f; border-color:#bfe0b5; }
+  #promos .aviso:nth-child(5n+2) { background:#fbd9e3; color:#8a3a4a; border-color:#f3bccd; }
+  #promos .aviso:nth-child(5n+3) { background:#e6d8f3; color:#5b3a7a; border-color:#d3bde8; }
+  #promos .aviso:nth-child(5n+4) { background:#fdecc0; color:#7a4a10; border-color:#f5d98a; }
+  #promos .aviso:nth-child(5n+5) { background:#d6e6f7; color:#2f4f8a; border-color:#b8d1ee; }
+  #promos .aviso:nth-child(5n+1)::before, #promos .aviso:nth-child(5n+1)::after,
+  #promos .aviso:nth-child(5n+5)::before, #promos .aviso:nth-child(5n+5)::after { content:"♥"; }
+  #promos .aviso:nth-child(5n+2)::before, #promos .aviso:nth-child(5n+2)::after { content:"✦"; }
+  #promos .aviso:nth-child(5n+3)::before, #promos .aviso:nth-child(5n+3)::after,
+  #promos .aviso:nth-child(5n+4)::before, #promos .aviso:nth-child(5n+4)::after { content:"★"; }
+
+  .toolbar { margin:16px auto; max-width:760px; }
   .toolbar input { width:100%; padding:12px 14px; font-size:1rem; border:1px solid #ddd; border-radius:10px; }
 
   /* Categorías */
-  #titulo-home { text-align:center; margin:8px 0 14px; font-size:1.2rem; }
+  #titulo-home { text-align:center; margin:8px 0 14px; font-size:1.2rem; font-family:"Fredoka", system-ui, sans-serif; color:var(--cafe); }
   #categorias { display:grid; gap:14px; grid-template-columns:repeat(2,1fr); padding-bottom:40px; }
   @media (min-width:700px) { #categorias { grid-template-columns:repeat(4,1fr); } }
   .tile { background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); text-decoration:none; color:var(--ink); display:flex; flex-direction:column; transition:transform .15s; }
@@ -41,7 +73,7 @@
   /* Productos */
   #grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); padding-bottom:40px; }
   .card { background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); display:flex; flex-direction:column; }
-  .card img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; cursor:zoom-in;}
+  .card img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; cursor:zoom-in; }
   .noimg { height:160px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:#f0e6dc; }
   .body { padding:14px; display:flex; flex-direction:column; gap:8px; }
   .name { font-weight:600; font-size:1.05rem; }
@@ -55,6 +87,7 @@
   .wa.consulta { background:#888; }
   #msg { text-align:center; color:var(--muted); padding:30px 16px; }
   footer { text-align:center; color:var(--muted); font-size:.8rem; padding-bottom:24px; }
+  footer strong { font-family:"Fredoka", system-ui, sans-serif; letter-spacing:.25em; text-transform:uppercase; color:var(--cafe); font-weight:500; }
 
   /* Visor de imágenes */
   #visor { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; cursor:zoom-out; flex-direction:column; gap:12px; }
@@ -62,12 +95,31 @@
   #visor img { max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; background:#222; }
   #visor span { color:#fff; font-weight:600; text-align:center; }
   #visor .cerrar { position:absolute; top:12px; right:16px; color:#fff; font-size:2rem; line-height:1; }
+
+  /* Celular */
+  @media (max-width:700px) {
+    header { padding:24px 60px 4px; }
+    .deco { font-size:2.6rem; top:22px; }
+    img.deco { width:52px; }
+    .estrella { display:none; }
+    #promos .aviso { padding:10px 30px; font-size:.92rem; }
+  }
 </style>
 </head>
 <body>
 <header>
+  <span class="estrella" style="left:4%;top:6px;color:#ffd77a;font-size:1.6rem">★</span>
+  <span class="estrella" style="left:16%;top:108px;color:#ffb3d1;font-size:1.3rem">★</span>
+  <span class="estrella" style="left:30%;top:4px;color:#a8d4ff;font-size:1.1rem">★</span>
+  <span class="estrella" style="right:4%;top:8px;color:#a8d4ff;font-size:1.6rem">★</span>
+  <span class="estrella" style="right:16%;top:108px;color:#ffd77a;font-size:1.3rem">★</span>
+  <span class="estrella" style="right:30%;top:4px;color:#ffb3d1;font-size:1.1rem">★</span>
+
+  <span class="deco izq">🧸</span>
+  <span class="deco der">🚗</span>
+
   <div class="marca">Killari</div>
-  <p class="lema">🧸 Juguetes y juegos familiares para toda edad 🚗</p>
+  <h1 class="titulo">Juguetes y juegos familiares para toda edad</h1>
   <p id="updated"></p>
 </header>
 
@@ -91,7 +143,7 @@
   <div id="grid"></div>
 </div>
 
-<footer>Precios y disponibilidad sujetos a cambio.</footer>
+<footer><strong>Killari</strong><br>Precios y disponibilidad sujetos a cambio.</footer>
 
 <div id="visor" aria-hidden="true">
   <div class="cerrar">&times;</div>
@@ -119,7 +171,7 @@ const CATEGORIAS = [
   { nombre: "Niño",     imagen: "https://drive.google.com/file/d/1kpgSCKVJkFxY_VN-mPRwqP4LWdwVuDGU/view?usp=drive_link", emoji: "🚗" },
   { nombre: "Niña",     imagen: "https://drive.google.com/file/d/1MpPLy4ygvzh---tHwt5QDGWvTLGOT1ry/view?usp=drive_link", emoji: "👧🏻" },
   { nombre: "Familiar", imagen: "https://drive.google.com/file/d/10XDWOIRH6zW56Fa5tncQSQP8w0wudRAk/view?usp=drive_link", emoji: "🎲" },
-  { nombre: "+18",      imagen: "https://drive.google.com/file/d/1qX1vCHc0EsXlFvhVw7JIDg8SlN9tM1Ct/view?usp=drive_link", emoji: "🔞" }, 
+  { nombre: "+18",      imagen: "https://drive.google.com/file/d/1qX1vCHc0EsXlFvhVw7JIDg8SlN9tM1Ct/view?usp=drive_link", emoji: "🔞" },
 ];
 
 // Avisos de ejemplo (solo se usan si no hay hoja conectada)
@@ -220,7 +272,8 @@ function renderCategorias() {
     return `<a class="tile" href="#${slug(c.nombre)}">${img}<span>${esc(c.nombre)}</span></a>`;
   }).join("");
 
-const primera = document.querySelector("#categorias .tile img");
+  // Ajusta las tarjetas a la proporción real de la primera imagen
+  const primera = document.querySelector("#categorias .tile img");
   if (primera) {
     const ajustar = () => {
       if (primera.naturalWidth) document.getElementById("categorias")
