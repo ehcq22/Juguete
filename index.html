@@ -19,9 +19,9 @@
 
   /* ===== Cabecera Killari ===== */
   header { position:relative; max-width:1000px; margin:0 auto; padding:30px 120px 6px; text-align:center; }
-  .marca { font-family:"Fredoka", system-ui, sans-serif; font-weight:500; font-size:1.1rem; letter-spacing:.45em; text-indent:.45em; text-transform:uppercase; color:var(--cafe); }
-  .marca::after { content:""; display:block; width:90px; height:2px; background:var(--cafe); margin:8px auto 0; }
-  .titulo { margin:16px 0 0; font-family:"Fredoka", system-ui, sans-serif; font-weight:700; font-size:clamp(1.25rem, 3.2vw, 2.1rem); line-height:1.15; text-transform:uppercase; color:var(--cafe2); }
+  .marca { font-family:"Fredoka", system-ui, sans-serif; font-weight:500; font-size:.8rem; letter-spacing:.45em; text-indent:.45em; text-transform:uppercase; color:var(--cafe); }
+  .marca::after { content:""; display:block; width:60px; height:2px; background:var(--cafe); margin:8px auto 0; }
+  .titulo { margin:16px 0 0; font-family:"Fredoka", system-ui, sans-serif; font-weight:700; font-size:clamp(1.7rem, 5vw, 3.2rem); line-height:1.12; text-transform:uppercase; color:var(--cafe2); }
   #updated { margin:6px 0 0; color:var(--muted); }
   #updated:empty { display:none; }
   .deco { position:absolute; top:38px; font-size:4.2rem; line-height:1; }
@@ -46,6 +46,7 @@
   #promos .aviso:nth-child(5n+3) { background:#e6d8f3; color:#5b3a7a; border-color:#d3bde8; }
   #promos .aviso:nth-child(5n+4) { background:#fdecc0; color:#7a4a10; border-color:#f5d98a; }
   #promos .aviso:nth-child(5n+5) { background:#d6e6f7; color:#2f4f8a; border-color:#b8d1ee; }
+  #promos .aviso:nth-child(n) { color:#000; }
   #promos .aviso:nth-child(5n+1)::before, #promos .aviso:nth-child(5n+1)::after,
   #promos .aviso:nth-child(5n+5)::before, #promos .aviso:nth-child(5n+5)::after { content:"♥"; }
   #promos .aviso:nth-child(5n+2)::before, #promos .aviso:nth-child(5n+2)::after { content:"✦"; }
@@ -78,7 +79,7 @@
   .body { padding:14px; display:flex; flex-direction:column; gap:8px; }
   .name { font-weight:600; font-size:1.05rem; }
   .price { font-size:1.3rem; font-weight:700; color:var(--accent); }
-  .promo { background:#fff3c4; color:#8a5a00; font-weight:700; font-size:.9rem; padding:6px 10px; border-radius:8px; }
+  .promo { background:#fff3c4; color:#000; font-weight:700; font-size:.9rem; padding:6px 10px; border-radius:8px; }
   .stock { font-size:.85rem; font-weight:600; }
   .ok { color:var(--ok); } .low { color:var(--warn); } .out { color:var(--bad); }
   .card.agotado { opacity:.6; }
