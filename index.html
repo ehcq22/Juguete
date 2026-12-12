@@ -11,7 +11,10 @@
   header { padding:24px 16px 8px; text-align:center; }
   header h1 { margin:0; font-size:3rem; color:var(--accent); }
   header p { margin:6px 0 0; color:var(--muted); }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+.marca { font-family: Georgia, "Times New Roman", serif; font-size:.72rem; font-weight:400; letter-spacing:.35em; text-indent:.35em; text-transform:uppercase; color:#2b2b2b; }
+.marca::after { content:""; display:block; width:36px; height:2px; background:var(--accent); margin:14px auto 0; }
+.lema { margin:10px 0 0; font-size:2.5rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }	
+.wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
 
   /* Promociones generales */
   #promos { margin:12px auto 0; }
@@ -26,7 +29,7 @@
   @media (min-width:700px) { #categorias { grid-template-columns:repeat(4,1fr); } }
   .tile { background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); text-decoration:none; color:var(--ink); display:flex; flex-direction:column; transition:transform .15s; }
   .tile:hover { transform:translateY(-3px); }
-  .tile img, .tile .emoji { width:100%; aspect-ratio:1/1; object-fit:cover; background:#f0e6dc; }
+  .tile img, .tile .emoji { width:100%; aspect-ratio:var(--ratio, 1/1); object-fit:cover; background:#f0e6dc; }
   .tile .emoji { display:flex; align-items:center; justify-content:center; font-size:3.5rem; }
   .tile span { padding:12px 8px; text-align:center; font-weight:700; font-size:1.05rem; }
 
@@ -63,7 +66,8 @@
 </head>
 <body>
 <header>
-  <h1>🧸 Juguetes y juegos familiares para toda edad 🚗</h1>
+  <div class="marca">Killari</div>
+  <p class="lema">🧸 Juguetes y juegos familiares para toda edad 🚗</p>
   <p id="updated"></p>
 </header>
 
@@ -215,6 +219,15 @@ function renderCategorias() {
       : `<div class="emoji">${c.emoji || "🧸"}</div>`;
     return `<a class="tile" href="#${slug(c.nombre)}">${img}<span>${esc(c.nombre)}</span></a>`;
   }).join("");
+
+const primera = document.querySelector("#categorias .tile img");
+  if (primera) {
+    const ajustar = () => {
+      if (primera.naturalWidth) document.getElementById("categorias")
+        .style.setProperty("--ratio", primera.naturalWidth + " / " + primera.naturalHeight);
+    };
+    primera.complete ? ajustar() : primera.addEventListener("load", ajustar);
+  }
 }
 
 function render() {
