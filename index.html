@@ -74,7 +74,9 @@
   /* Productos */
   #grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); padding-bottom:40px; }
   .card { background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.08); display:flex; flex-direction:column; }
-  .card img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; cursor:zoom-in; }
+  .card img { width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; cursor:zoom-in; display:block; }
+  .foto { position:relative; }
+  .mas { position:absolute; right:8px; bottom:8px; background:rgba(0,0,0,.6); color:#fff; font-size:.75rem; font-weight:600; padding:3px 9px; border-radius:999px; pointer-events:none; }
   .noimg { height:160px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:#f0e6dc; }
   .body { padding:14px; display:flex; flex-direction:column; gap:8px; }
   .name { font-weight:600; font-size:1.05rem; }
@@ -95,7 +97,15 @@
   #visor.abierto { display:flex; }
   #visor img { max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; background:#222; }
   #visor span { color:#fff; font-weight:600; text-align:center; }
-  #visor .cerrar { position:absolute; top:12px; right:16px; color:#fff; font-size:2rem; line-height:1; }
+  #visor .cerrar { position:absolute; top:12px; right:16px; color:#fff; font-size:2rem; line-height:1; padding:4px 8px; cursor:pointer; }
+  #visor .nav { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border:0; border-radius:50%; background:rgba(255,255,255,.2); color:#fff; font-size:1.9rem; line-height:1; cursor:pointer; }
+  #visor .nav:hover { background:rgba(255,255,255,.35); }
+  #visor .prev { left:10px; }
+  #visor .next { right:10px; }
+  #visor-puntos { display:flex; gap:4px; }
+  #visor-puntos i { width:12px; height:12px; margin:0 4px; border-radius:50%; background:rgba(255,255,255,.35); cursor:pointer; }
+  #visor-puntos i.on { background:#fff; }
+  #visor.unica .nav, #visor.unica #visor-puntos { display:none; }
 
   /* Celular */
   @media (max-width:700px) {
@@ -148,8 +158,11 @@
 
 <div id="visor" aria-hidden="true">
   <div class="cerrar">&times;</div>
+  <button class="nav prev" aria-label="Foto anterior">&#8249;</button>
   <img id="visor-img" alt="">
+  <button class="nav next" aria-label="Foto siguiente">&#8250;</button>
   <span id="visor-nombre"></span>
+  <div id="visor-puntos"></div>
 </div>
 
 <script>
@@ -159,7 +172,7 @@
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRG9NWMtGVtwYxGd2BHQs4T4yjnULWcPEXW8tGsXwXz_JTmLYTRL22ao8x4KluZHrH_ijxS3kP_YCk-/pub?gid=0&single=true&output=csv";
 
 // Tu número de WhatsApp con código de país y SIN "+" ni espacios.
-const WHATSAPP_NUMERO = "51955609788";
+const WHATSAPP_NUMERO = "51918251739";
 
 const MONEDA = "S/";          // Cambia a "$", "€", etc.
 const STOCK_BAJO = 2;         // Muestra "¡Quedan pocos!" si hay esta cantidad o menos
@@ -228,7 +241,8 @@ function prepararProducto(p) {
     nombre: p.nombre,
     precio: p.precio,
     cantidad: p.cantidad,
-    imagen: arreglarImagen(p.imagen || ""),
+    // Varias fotos separadas por ";" (o una por línea). La primera es la miniatura.
+    imagenes: (p.imagen || "").split(/[;|\s]+/).filter(Boolean).map(arreglarImagen),
     promocion: (p.promocion || "").trim(),
     categorias: (p.categoria || "").split(/[;|,\/]/).map(slug).filter(Boolean),
   };
@@ -312,8 +326,10 @@ function render() {
     if (agotado) estado = `<span class="stock out">Agotado</span>`;
     else if (p.cantidad <= STOCK_BAJO) estado = `<span class="stock low">¡Quedan pocos!</span>`;
 
-    const img = p.imagen
-      ? `<img src="${esc(p.imagen)}" data-full="${esc(p.imagen.replace("sz=w800", "sz=w1600"))}" alt="${esc(p.nombre)}" loading="lazy">`
+    const fotos = p.imagenes;
+    const img = fotos.length
+      ? `<div class="foto"><img src="${esc(fotos[0])}" data-fotos="${esc(fotos.map(u => u.replace("sz=w800", "sz=w1600")).join(" "))}" alt="${esc(p.nombre)}" loading="lazy">` +
+        (fotos.length > 1 ? `<span class="mas">📷 ${fotos.length}</span>` : "") + `</div>`
       : `<div class="noimg">🧸</div>`;
 
     const promo = p.promocion ? `<div class="promo">🔥 ${esc(p.promocion)}</div>` : "";
@@ -362,15 +378,54 @@ async function cargar() {
 
 /* ---------- Visor de imágenes ---------- */
 const visor = document.getElementById("visor");
+let fotos = [], fotoIdx = 0;
+
+function mostrarFoto() {
+  document.getElementById("visor-img").src = fotos[fotoIdx];
+  visor.classList.toggle("unica", fotos.length < 2);
+  document.getElementById("visor-puntos").innerHTML =
+    fotos.map((_, i) => `<i class="${i === fotoIdx ? "on" : ""}" data-i="${i}"></i>`).join("");
+}
+function moverFoto(d) {
+  fotoIdx = (fotoIdx + d + fotos.length) % fotos.length;
+  mostrarFoto();
+}
+
+// Al tocar la miniatura de un juguete se abre la galería con todas sus fotos
 document.getElementById("grid").addEventListener("click", e => {
   const img = e.target.closest(".card img");
   if (!img) return;
-  document.getElementById("visor-img").src = img.dataset.full || img.src;
+  fotos = (img.dataset.fotos || img.src).split(" ");
+  fotoIdx = 0;
   document.getElementById("visor-nombre").textContent = img.alt;
+  mostrarFoto();
   visor.classList.add("abierto");
 });
-visor.addEventListener("click", () => visor.classList.remove("abierto"));
-document.addEventListener("keydown", e => { if (e.key === "Escape") visor.classList.remove("abierto"); });
+
+visor.addEventListener("click", e => {
+  const t = e.target;
+  if (t.classList.contains("prev")) return moverFoto(-1);
+  if (t.classList.contains("next")) return moverFoto(1);
+  if (t.dataset && t.dataset.i !== undefined) { fotoIdx = +t.dataset.i; return mostrarFoto(); }
+  if (t.id === "visor-img" && fotos.length > 1) return moverFoto(1);   // tocar la foto = siguiente
+  visor.classList.remove("abierto");                                    // fondo o × = cerrar
+});
+
+// Deslizar con el dedo para cambiar de foto
+let x0 = null;
+visor.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+visor.addEventListener("touchend", e => {
+  if (x0 === null || fotos.length < 2) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 50) moverFoto(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+document.addEventListener("keydown", e => {
+  if (!visor.classList.contains("abierto")) return;
+  if (e.key === "Escape") visor.classList.remove("abierto");
+  if (fotos.length > 1 && e.key === "ArrowLeft") moverFoto(-1);
+  if (fotos.length > 1 && e.key === "ArrowRight") moverFoto(1);
+});
 
 /* ---------- Inicio ---------- */
 document.getElementById("search").addEventListener("input", render);
